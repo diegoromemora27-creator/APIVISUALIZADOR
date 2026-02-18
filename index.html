@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprende APIs - Tutorial Interactivo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-brand">🚀 API Tutorial</div>
+        <button class="nav-toggle" aria-label="Menú">☰</button>
+        <ul class="nav-menu">
+            <li><a href="#intro">Introducción</a></li>
+            <li><a href="#metodos">Métodos HTTP</a></li>
+            <li><a href="#status">Status Codes</a></li>
+            <li><a href="#headers">Headers</a></li>
+            <li><a href="#practica">Práctica</a></li>
+            <li><a href="#visualizador">Visualizador</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="intro">
+        <div class="hero-content">
+            <h1>Aprende a Usar APIs</h1>
+            <p>Tutorial interactivo usando JSONPlaceholder</p>
+            <div class="api-info">
+                <h3>Recursos Disponibles:</h3>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <span class="resource-endpoint">/posts</span>
+                        <span class="resource-count">100 posts</span>
+                    </div>
+                    <div class="resource-card">
+                        <span class="resource-endpoint">/comments</span>
+                        <span class="resource-count">500 comments</span>
+                    </div>
+                    <div class="resource-card">
+                        <span class="resource-endpoint">/albums</span>
+                        <span class="resource-count">100 albums</span>
+                    </div>
+                    <div class="resource-card">
+                        <span class="resource-endpoint">/photos</span>
+                        <span class="resource-count">5000 photos</span>
+                    </div>
+                    <div class="resource-card">
+                        <span class="resource-endpoint">/todos</span>
+                        <span class="resource-count">200 todos</span>
+                    </div>
+                    <div class="resource-card">
+                        <span class="resource-endpoint">/users</span>
+                        <span class="resource-count">10 users</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección: ¿Qué es una API? -->
+    <section class="section" id="que-es-api">
+        <div class="container">
+            <h2>¿Qué es una API?</h2>
+            <div class="explanation-box">
+                <p><strong>API</strong> significa <em>Application Programming Interface</em> (Interfaz de Programación de Aplicaciones).</p>
+                <p>Es un conjunto de reglas que permite que diferentes aplicaciones se comuniquen entre sí. Piensa en ella como un mesero en un restaurante:</p>
+                <ul>
+                    <li>📝 Tú (cliente) haces un pedido</li>
+                    <li>🏃 El mesero (API) lleva tu pedido a la cocina</li>
+                    <li>👨‍🍳 La cocina (servidor) prepara tu comida</li>
+                    <li>🍽️ El mesero te trae la respuesta</li>
+                </ul>
+            </div>
+            <div class="diagram">
+                <div class="diagram-item client">
+                    <span>👤</span>
+                    <p>Cliente</p>
+                </div>
+                <div class="diagram-arrow">→ Request →</div>
+                <div class="diagram-item api">
+                    <span>🔄</span>
+                    <p>API</p>
+                </div>
+                <div class="diagram-arrow">→ Response →</div>
+                <div class="diagram-item server">
+                    <span>🖥️</span>
+                    <p>Servidor</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección: Métodos HTTP -->
+    <section class="section section-alt" id="metodos">
+        <div class="container">
+            <h2>Métodos HTTP (Verbos)</h2>
+            <p class="section-intro">Los métodos HTTP indican qué acción queremos realizar con los datos:</p>
+            
+            <div class="methods-grid">
+                <div class="method-card get">
+                    <div class="method-header">
+                        <span class="method-badge">GET</span>
+                        <span class="method-action">Obtener datos</span>
+                    </div>
+                    <p>Recupera información del servidor. No modifica nada.</p>
+                    <code>GET /posts → Obtener todos los posts</code>
+                    <button class="try-btn" onclick="tryMethod('GET', '/posts')">Probar GET</button>
+                </div>
+
+                <div class="method-card post">
+                    <div class="method-header">
+                        <span class="method-badge">POST</span>
+                        <span class="method-action">Crear datos</span>
+                    </div>
+                    <p>Envía datos al servidor para crear un nuevo recurso.</p>
+                    <code>POST /posts → Crear un nuevo post</code>
+                    <button class="try-btn" onclick="tryMethod('POST', '/posts')">Probar POST</button>
+                </div>
+
+                <div class="method-card put">
+                    <div class="method-header">
+                        <span class="method-badge">PUT</span>
+                        <span class="method-action">Actualizar todo</span>
+                    </div>
+                    <p>Reemplaza completamente un recurso existente.</p>
+                    <code>PUT /posts/1 → Actualizar post completo</code>
+                    <button class="try-btn" onclick="tryMethod('PUT', '/posts/1')">Probar PUT</button>
+                </div>
+
+                <div class="method-card patch">
+                    <div class="method-header">
+                        <span class="method-badge">PATCH</span>
+                        <span class="method-action">Actualizar parcial</span>
+                    </div>
+                    <p>Modifica solo ciertos campos de un recurso.</p>
+                    <code>PATCH /posts/1 → Modificar un campo</code>
+                    <button class="try-btn" onclick="tryMethod('PATCH', '/posts/1')">Probar PATCH</button>
+                </div>
+
+                <div class="method-card delete">
+                    <div class="method-header">
+                        <span class="method-badge">DELETE</span>
+                        <span class="method-action">Eliminar datos</span>
+                    </div>
+                    <p>Elimina un recurso del servidor.</p>
+                    <code>DELETE /posts/1 → Eliminar un post</code>
+                    <button class="try-btn" onclick="tryMethod('DELETE', '/posts/1')">Probar DELETE</button>
+                </div>
+            </div>
+
+            <!-- Resultado del método probado -->
+            <div class="result-container" id="method-result">
+                <h3>Resultado:</h3>
+                <div class="result-info">
+                    <span class="result-method" id="result-method"></span>
+                    <span class="result-url" id="result-url"></span>
+                    <span class="result-status" id="result-status"></span>
+                </div>
+                <pre class="result-body" id="result-body">Haz clic en "Probar" para ver el resultado</pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección: Status Codes -->
+    <section class="section" id="status">
+        <div class="container">
+            <h2>Códigos de Estado HTTP</h2>
+            <p class="section-intro">Los códigos de estado nos dicen qué pasó con nuestra petición:</p>
+
+            <div class="status-categories">
+                <div class="status-category success">
+                    <h3>2XX - Éxito ✅</h3>
+                    <div class="status-list">
+                        <div class="status-item">
+                            <span class="status-code">200</span>
+                            <span class="status-name">OK</span>
+                            <span class="status-desc">La petición fue exitosa</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-code">201</span>
+                            <span class="status-name">Created</span>
+                            <span class="status-desc">Se creó un nuevo recurso</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-code">204</span>
+                            <span class="status-name">No Content</span>
+                            <span class="status-desc">Éxito, pero sin contenido</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="status-category redirect">
+                    <h3>3XX - Redirección 🔄</h3>
+                    <div class="status-list">
+                        <div class="status-item">
+                            <span class="status-code">301</span>
+                            <span class="status-name">Moved Permanently</span>
+                            <span class="status-desc">El recurso se movió permanentemente</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-code">304</span>
+                            <span class="status-name">Not Modified</span>
+                            <span class="status-desc">El contenido no ha cambiado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="status-category client-error">
+                    <h3>4XX - Error del Cliente ⚠️</h3>
+                    <div class="status-list">
+                        <div class="status-item">
+                            <span class="status-code">400</span>
+                            <span class="status-name">Bad Request</span>
+                            <span class="status-desc">Petición mal formada</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-code">401</span>
+                            <span class="status-name">Unauthorized</span>
+                            <span class="status-desc">Se requiere autenticación</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-code">403</span>
+                            <span class="status-name">Forbidden</span>
+                            <span class="status-desc">No tienes permisos</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-code">404</span>
+                            <span class="status-name">Not Found</span>
+                            <span class="status-desc">El recurso no existe</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="status-category server-error">
+                    <h3>5XX - Error del Servidor ❌</h3>
+                    <div class="status-list">
+                        <div class="status-item">
+                            <span class="status-code">500</span>
+                            <span class="status-name">Internal Server Error</span>
+                            <span class="status-desc">Error interno del servidor</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-code">502</span>
+                            <span class="status-name">Bad Gateway</span>
+                            <span class="status-desc">Respuesta inválida del servidor</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-code">503</span>
+                            <span class="status-name">Service Unavailable</span>
+                            <span class="status-desc">Servicio no disponible</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulador de Status Codes -->
+            <div class="status-simulator">
+                <h3>🧪 Prueba diferentes Status Codes</h3>
+                <p>Haz peticiones a endpoints que devuelven diferentes códigos:</p>
+                <div class="status-buttons">
+                    <button onclick="testStatusCode('/posts/1')" class="status-btn success">
+                        GET /posts/1 → 200
+                    </button>
+                    <button onclick="testStatusCode('/posts')" data-method="POST" class="status-btn created">
+                        POST /posts → 201
+                    </button>
+                    <button onclick="testStatusCode('/posts/9999')" class="status-btn not-found">
+                        GET /posts/9999 → 404
+                    </button>
+                </div>
+                <div class="status-result" id="status-result"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección: Headers -->
+    <section class="section section-alt" id="headers">
+        <div class="container">
+            <h2>Headers HTTP</h2>
+            <p class="section-intro">Los headers son metadatos que acompañan a las peticiones y respuestas:</p>
+
+            <div class="headers-container">
+                <div class="headers-column">
+                    <h3>📤 Request Headers (Enviados por el cliente)</h3>
+                    <div class="header-list">
+                        <div class="header-item">
+                            <code>Content-Type</code>
+                            <p>Indica el formato de los datos que envías</p>
+                            <span class="header-example">application/json, text/html</span>
+                        </div>
+                        <div class="header-item">
+                            <code>Accept</code>
+                            <p>Indica qué formatos de respuesta aceptas</p>
+                            <span class="header-example">application/json, */*</span>
+                        </div>
+                        <div class="header-item">
+                            <code>Authorization</code>
+                            <p>Credenciales para autenticación</p>
+                            <span class="header-example">Bearer token123...</span>
+                        </div>
+                        <div class="header-item">
+                            <code>User-Agent</code>
+                            <p>Información sobre el cliente/navegador</p>
+                            <span class="header-example">Mozilla/5.0...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="headers-column">
+                    <h3>📥 Response Headers (Enviados por el servidor)</h3>
+                    <div class="header-list">
+                        <div class="header-item">
+                            <code>Content-Type</code>
+                            <p>Formato de los datos de respuesta</p>
+                            <span class="header-example">application/json; charset=utf-8</span>
+                        </div>
+                        <div class="header-item">
+                            <code>Content-Length</code>
+                            <p>Tamaño de la respuesta en bytes</p>
+                            <span class="header-example">1234</span>
+                        </div>
+                        <div class="header-item">
+                            <code>Cache-Control</code>
+                            <p>Instrucciones de caching</p>
+                            <span class="header-example">max-age=3600, public</span>
+                        </div>
+                        <div class="header-item">
+                            <code>Access-Control-Allow-Origin</code>
+                            <p>Permite peticiones desde otros dominios (CORS)</p>
+                            <span class="header-example">*, https://example.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visor de Headers -->
+            <div class="headers-viewer">
+                <h3>🔍 Ver Headers en Tiempo Real</h3>
+                <button onclick="viewHeaders()" class="view-headers-btn">Hacer petición y ver headers</button>
+                <div class="headers-display" id="headers-display">
+                    <div class="headers-panel">
+                        <h4>Request Headers</h4>
+                        <pre id="request-headers">Haz clic arriba para ver los headers</pre>
+                    </div>
+                    <div class="headers-panel">
+                        <h4>Response Headers</h4>
+                        <pre id="response-headers">Haz clic arriba para ver los headers</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección: Práctica - Constructor de Peticiones -->
+    <section class="section" id="practica">
+        <div class="container">
+            <h2>🛠️ Constructor de Peticiones API</h2>
+            <p class="section-intro">¡Ahora te toca a ti! Construye tu propia petición paso a paso:</p>
+
+            <div class="request-builder">
+                <!-- Paso 1: Método -->
+                <div class="builder-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Selecciona el Método HTTP</h3>
+                        <div class="method-selector">
+                            <button class="method-option active" data-method="GET" onclick="selectMethod(this)">GET</button>
+                            <button class="method-option" data-method="POST" onclick="selectMethod(this)">POST</button>
+                            <button class="method-option" data-method="PUT" onclick="selectMethod(this)">PUT</button>
+                            <button class="method-option" data-method="PATCH" onclick="selectMethod(this)">PATCH</button>
+                            <button class="method-option" data-method="DELETE" onclick="selectMethod(this)">DELETE</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paso 2: Endpoint -->
+                <div class="builder-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Selecciona el Recurso (Endpoint)</h3>
+                        <div class="endpoint-selector">
+                            <select id="resource-select" onchange="updateEndpoint()">
+                                <option value="posts">posts</option>
+                                <option value="comments">comments</option>
+                                <option value="albums">albums</option>
+                                <option value="photos">photos</option>
+                                <option value="todos">todos</option>
+                                <option value="users">users</option>
+                            </select>
+                            <input type="text" id="resource-id" placeholder="ID (opcional)" onchange="updateEndpoint()">
+                        </div>
+                        <div class="url-preview">
+                            <span class="base-url">https://jsonplaceholder.typicode.com</span>
+                            <span class="endpoint-preview" id="endpoint-preview">/posts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paso 3: Headers -->
+                <div class="builder-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Configura los Headers</h3>
+                        <div class="headers-config">
+                            <div class="header-row">
+                                <input type="text" value="Content-Type" readonly class="header-key">
+                                <select id="content-type-select" class="header-value">
+                                    <option value="application/json">application/json</option>
+                                    <option value="text/plain">text/plain</option>
+                                </select>
+                            </div>
+                            <div class="header-row">
+                                <input type="text" value="Accept" readonly class="header-key">
+                                <input type="text" value="application/json" readonly class="header-value">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paso 4: Body -->
+                <div class="builder-step" id="body-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Escribe el Body (Datos a enviar)</h3>
+                        <p class="step-hint">El body solo se usa con POST, PUT y PATCH</p>
+                        <textarea id="request-body" placeholder='{
+  "title": "Mi nuevo post",
+  "body": "Contenido del post",
+  "userId": 1
+}'></textarea>
+                        <div class="body-templates">
+                            <span>Plantillas:</span>
+                            <button onclick="useTemplate('post')">Post</button>
+                            <button onclick="useTemplate('comment')">Comment</button>
+                            <button onclick="useTemplate('todo')">Todo</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paso 5: Enviar -->
+                <div class="builder-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>¡Envía tu Petición!</h3>
+                        <button class="send-request-btn" onclick="sendCustomRequest()">
+                            🚀 Enviar Petición
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vista previa del código -->
+            <div class="code-preview">
+                <h3>📝 Tu código JavaScript:</h3>
+                <pre id="code-preview">// El código se generará aquí</pre>
+                <button class="copy-btn" onclick="copyCode()">📋 Copiar código</button>
+            </div>
+
+            <!-- Resultado de la petición personalizada -->
+            <div class="custom-result">
+                <h3>📬 Respuesta del Servidor:</h3>
+                <div class="response-meta" id="response-meta"></div>
+                <pre id="custom-result-body">La respuesta aparecerá aquí después de enviar</pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección: Visualizador de Posts -->
+    <section class="section section-alt" id="visualizador">
+        <div class="container">
+            <h2>📱 Visualizador de Posts</h2>
+            <p class="section-intro">Observa cómo los datos de la API se transforman en una interfaz visual real. ¡Crea, edita y elimina posts!</p>
+
+            <!-- Controles del Visualizador -->
+            <div class="visualizer-controls">
+                <div class="control-group">
+                    <label>Cargar posts:</label>
+                    <select id="posts-limit" onchange="loadPosts()">
+                        <option value="3">3 posts</option>
+                        <option value="5" selected>5 posts</option>
+                        <option value="10">10 posts</option>
+                    </select>
+                    <button class="refresh-btn" onclick="loadPosts()">
+                        🔄 Recargar
+                    </button>
+                </div>
+                <button class="create-post-btn" onclick="openCreateModal()">
+                    ➕ Crear Nuevo Post
+                </button>
+            </div>
+
+            <!-- Indicador de actividad API -->
+            <div class="api-activity" id="api-activity">
+                <div class="activity-indicator"></div>
+                <span id="activity-text">Listo</span>
+            </div>
+
+            <!-- Feed de Posts -->
+            <div class="posts-feed" id="posts-feed">
+                <div class="loading-posts">
+                    <div class="spinner"></div>
+                    <p>Cargando posts...</p>
+                </div>
+            </div>
+
+            <!-- Log de Peticiones -->
+            <div class="request-log">
+                <h3>📋 Log de Peticiones API</h3>
+                <div class="log-entries" id="log-entries">
+                    <div class="log-entry info">
+                        <span class="log-time">--:--:--</span>
+                        <span class="log-message">Las peticiones aparecerán aquí...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para Crear/Editar Post -->
+    <div class="modal-overlay" id="post-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Crear Nuevo Post</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-post-id">
+                <div class="form-group">
+                    <label for="post-title">Título</label>
+                    <input type="text" id="post-title" placeholder="Escribe el título del post...">
+                </div>
+                <div class="form-group">
+                    <label for="post-body">Contenido</label>
+                    <textarea id="post-body" rows="4" placeholder="Escribe el contenido del post..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="post-user">Usuario ID</label>
+                    <select id="post-user">
+                        <option value="1">Usuario 1</option>
+                        <option value="2">Usuario 2</option>
+                        <option value="3">Usuario 3</option>
+                        <option value="4">Usuario 4</option>
+                        <option value="5">Usuario 5</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+                <button class="btn-submit" id="modal-submit" onclick="submitPost()">Crear Post</button>
+            </div>
+            <div class="modal-code">
+                <h4>Código que se ejecutará:</h4>
+                <pre id="modal-code-preview"></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Comentarios -->
+    <div class="modal-overlay" id="comments-modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>💬 Comentarios del Post</h3>
+                <button class="modal-close" onclick="closeCommentsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="comments-list" id="comments-list">
+                    <div class="loading-comments">
+                        <div class="spinner"></div>
+                        <p>Cargando comentarios...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="add-comment-form">
+                    <input type="hidden" id="comment-post-id">
+                    <input type="text" id="comment-name" placeholder="Tu nombre">
+                    <input type="email" id="comment-email" placeholder="Tu email">
+                    <textarea id="comment-body" placeholder="Escribe tu comentario..." rows="2"></textarea>
+                    <button class="btn-submit" onclick="addComment()">Agregar Comentario</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Tutorial creado para aprender APIs REST con JSONPlaceholder</p>
+            <p>API: <a href="https://jsonplaceholder.typicode.com" target="_blank">jsonplaceholder.typicode.com</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
